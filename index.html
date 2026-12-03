@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3rd of december</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<div id="stars"></div>
+<canvas id="fall"></canvas>
+<div class="lights" id="lights"></div>
+
+<button id="themeBtn" class="music-btn theme-btn" aria-label="Switch to light mode">☀ light</button>
+
+<audio id="music" src="heather.mp3" loop preload="none"></audio>
+<button id="musicBtn" class="music-btn" hidden aria-label="Play music">♪ <span id="musicLabel">play</span></button>
+
+<section id="intro">
+  <p class="script small-script">december 3, 2026</p>
+  <h1 class="script">let's keep this day</h1>
+  <p class="intro-sub">some days pass. some are written down, so you can find them again.</p>
+  <button id="openBtn" class="wax" aria-label="Break the seal and begin">♥</button>
+  <p class="hint">tap the seal</p>
+</section>
+
+<main id="main" hidden>
+
+  <header class="hero">
+    <p class="script big" id="heroLine">i still remember, third of december...</p>
+    <p class="note" id="heroNote">hey, zen. today we're not just letting this day go by. we're keeping it. write down what you want to remember, seal it, and open it again on december 3rd, 2027. \n i know its kinda jejemon or what pero AHHAHAHA </p>
+    <div class="calendar" id="calendar" aria-label="December 2026 calendar"></div>
+    <p class="hint" id="calHint">tap the 3rd</p>
+    <p class="hint" id="daysLeft"></p>
+    <a href="#book" class="pill">start our memory book</a>
+  </header>
+
+
+  <section class="panel" id="book">
+    <h2 class="script">today's pages</h2>
+    <p class="note">Need a spark? Tap a prompt, then write your own words.</p>
+    <div class="chips" id="chips"></div>
+
+    <div class="paper" id="formWrap">
+      <input id="mTitle" maxlength="60" placeholder="a title for this memory" aria-label="Memory title">
+      <textarea id="mText" rows="5" placeholder="write it the way you'd want to read it a year from now..." aria-label="Memory text"></textarea>
+      <div class="moods" id="moods" aria-label="Pick a mood"><button data-m="♥">♥</button><button data-m="❄">❄</button><button data-m="★">★</button><button data-m="☕">☕</button><button data-m="☾">☾</button></div>
+      <div class="row">
+        <label class="file-btn">add a photo<input type="file" id="mPhoto" accept="image/*" hidden></label>
+        <span id="photoName" class="hint"></span>
+        <button class="pill solid" id="saveMem">keep this memory</button>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="panel wide">
+    <h2 class="script">kept so far</h2>
+    <p class="hint" id="count"></p>
+    <div class="line" id="memories"></div>
+  </section>
+
+
+  <section class="panel" id="timelineSection">
+    <h2 class="script">today, moment by moment</h2>
+    <p class="note">Pin the little moments of december 3rd as they happen.</p>
+    <div class="paper">
+      <div class="row"><input type="time" id="tlTime" aria-label="Time"><input id="tlText" maxlength="90" placeholder="what's happening?" aria-label="Moment"><button class="pill solid" id="addMoment">pin it</button></div>
+      <ol class="timeline" id="tlList"></ol>
+    </div>
+  </section>
+
+  <section class="panel" id="wishSection">
+    <h2 class="script">wishes for next december</h2>
+    <p class="note">Write what you hope for. When the capsule opens, you can tick off the ones that came true.</p>
+    <div class="paper">
+      <div class="row"><input id="wishInput" maxlength="90" placeholder="i wish..." aria-label="A wish"><button class="pill solid" id="addWish">add</button></div>
+      <ul class="wishes" id="wishList"></ul>
+    </div>
+  </section>
+
+
+  <section class="panel" id="songSection">
+    <h2 class="script">our song</h2>
+    <div class="paper songcard">
+      <div class="vinyl"></div>
+      <div class="song-fields">
+        <input id="songTitle" maxlength="70" placeholder="song and artist" aria-label="Song">
+        <textarea id="songWhy" rows="2" placeholder="why it belongs to this day" aria-label="Why this song"></textarea>
+        <button class="pill solid" id="saveSong">keep our song</button>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="panel" id="sweetSection">
+    <h2 class="script">a little warmth</h2>
+    <button class="pill solid" id="sweetBtn">surprise me</button>
+    <p class="sweet-msg" id="sweetMsg" aria-live="polite">&nbsp;</p>
+  </section>
+
+
+  <section class="panel" id="openWhenSection">
+    <h2 class="script">open when...</h2>
+    <p class="note">for the days that feel heavy. read one whenever you need it.</p>
+    <div class="chips" id="whenChips"></div>
+    <div class="paper letter-card" id="whenCard" hidden></div>
+  </section>
+
+  <section class="panel sweater-section" id="sweaterSection">
+
+    <h2 class="script">a sweater for you</h2>
+
+    <div class="stage" id="stage">
+
+      <div class="gift" id="gift">
+        <div class="gift-lid"><span class="bow"></span></div>
+        <div class="gift-box"><span class="ribbon-v"></span></div>
+        <div class="tag">a little something for you.</div>
+      </div>
+
+
+      <div class="sweater-wrap" id="sweaterWrap">
+        <div class="sweater-glow"></div>
+        <svg class="sweater" viewBox="0 0 320 300" role="img" aria-label="Oversized baby blue knitted sweater">
+          <defs>
+            <pattern id="knit" width="9" height="12" patternUnits="userSpaceOnUse">
+              <path d="M0 1 L4.5 10 L9 1" fill="none" stroke="#7fb4e0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M0 0 L4.5 9 L9 0" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="1"/>
+            </pattern>
+            <pattern id="rib" width="8" height="10" patternUnits="userSpaceOnUse">
+              <rect width="4" height="10" fill="#b4d8f6"/><rect x="4" width="4" height="10" fill="#8fc0e9"/>
+            </pattern>
+            <pattern id="cable" width="22" height="22" patternUnits="userSpaceOnUse">
+              <path d="M5 22 C5 14 17 8 17 0 M17 22 C17 14 5 8 5 0" fill="none" stroke="#6ea8d8" stroke-width="2.4" stroke-linecap="round"/>
+            </pattern>
+            <radialGradient id="shade" cx="50%" cy="30%" r="75%">
+              <stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#2a4f86" stop-opacity=".28"/>
+            </radialGradient>
+            <filter id="fluff" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="5"/>
+            </filter>
+          </defs>
+          <g filter="url(#fluff)">
+
+            <path id="sl" d="M82 58 L38 78 L8 214 L52 226 L78 128 Z" fill="#a9d3f5"/>
+            <path d="M238 58 L282 78 L312 214 L268 226 L242 128 Z" fill="#a9d3f5"/>
+            <path d="M82 58 L38 78 L8 214 L52 226 L78 128 Z M238 58 L282 78 L312 214 L268 226 L242 128 Z" fill="url(#knit)"/>
+
+            <path d="M6 206 L52 218 L48 238 L2 226 Z" fill="url(#rib)"/>
+            <path d="M314 206 L268 218 L272 238 L318 226 Z" fill="url(#rib)"/>
+
+            <path d="M82 58 Q160 92 238 58 L246 120 L246 252 Q160 266 74 252 L74 120 Z" fill="#b9dcf7"/>
+            <path d="M82 58 Q160 92 238 58 L246 120 L246 252 Q160 266 74 252 L74 120 Z" fill="url(#knit)"/>
+            <rect x="136" y="82" width="48" height="170" fill="url(#cable)" opacity=".8"/>
+
+            <path d="M74 246 Q160 262 246 246 L248 272 Q160 288 72 272 Z" fill="url(#rib)"/>
+
+            <path d="M104 48 Q160 90 216 48 L222 62 Q160 108 98 62 Z" fill="url(#rib)"/>
+          </g>
+          <path d="M74 120 L246 120 L246 252 Q160 266 74 252 Z M82 58 L38 78 L8 214 L52 226 L78 128 Z M238 58 L282 78 L312 214 L268 226 L242 128 Z" fill="url(#shade)" pointer-events="none"/>
+
+          <g id="patch" transform="translate(196 138)">
+            <circle r="14" fill="#f4f8ff" stroke="#c5d4e8" stroke-dasharray="2 2"/>
+            <path d="M0 7 C-12 -2 -6 -11 0 -5 C6 -11 12 -2 0 7Z" fill="#2c4a8c"/>
+          </g>
+        </svg>
+        <div class="sweater-tag">🎀</div>
+      </div>
+    </div>
+
+    <button class="pill solid" id="unwrapBtn">unwrap your gift</button>
+    <button class="pill solid" id="wearBtn" hidden>wear your little gift</button>
+
+    <div class="wear-msg" id="wearMsg" hidden>
+      <p class="main-line" id="wearLine1"></p>
+      <p class="sub-line" id="wearLine2"></p>
+    </div>
+    <button class="pill ghost" id="replayBtn" hidden>replay the gift</button>
+  </section>
+
+
+
+  <section class="panel" id="capsuleSection">
+    <h2 class="script">our time capsule</h2>
+    <div class="capsule" id="capsule">
+      <div class="jar"><span class="jar-glow"></span><span class="jar-heart">♥</span></div>
+      <p class="note" id="capsuleText"></p>
+      <p class="count" id="countdown"></p>
+      <div class="btns">
+        <button class="pill solid" id="sealBtn">seal until next december 3rd</button>
+        <button class="pill" id="openCapBtn" hidden>open the capsule</button>
+        <button class="pill ghost" id="peekBtn" hidden>peek ahead (for testing)</button>
+        <button class="pill ghost" id="startOver">start over</button>
+        <button class="pill ghost" id="saveCopy">save a backup copy</button>
+        <button class="pill ghost" id="saveText">download as text</button>
+        <label class="pill ghost">restore a backup<input type="file" id="restore" accept=".json" hidden></label>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="panel reveal" id="reveal" hidden>
+    <p class="script big" id="revealLine"></p>
+    <p class="note" id="revealNote"></p>
+    <button class="envelope" id="envelope" aria-expanded="false" aria-label="Open the letter"><span class="env-back"></span><span class="letter"><span id="letterText"></span></span><span class="env-front"></span><span class="env-flap"></span><span class="seal">♥</span></button>
+    <p class="hint" id="envHint">tap to open</p>
+    <div id="revealSong"></div>
+    <ol class="timeline reveal-timeline" id="revealTimeline"></ol>
+    <ul class="wishes reveal-wishes" id="revealWishes"></ul>
+    <div class="line" id="revealList"></div>
+  </section>
+
+  <footer class="final">
+    <p class="script big" id="finalText"></p>
+  </footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
